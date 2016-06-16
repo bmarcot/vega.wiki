@@ -14,7 +14,7 @@ Contexts in Vega
 
 By design, Vega is different from most other RTOS when it comes to context-switching. Most kernels have one single kernel context and many thread context [needs citation, FreeRTOS?], let's call it a _1-to-Many_ design. Switching context between threads happens just before returning from an ISR, and there is only one rescheduling point taking place in the kernel.
 
-Vega has a 1-to-1 mapping of contexts; one kernel context per thread.  The kernel can reschedule the execution flow from **inside** the kernel context, at any time and place in the code, and not just at the boundary of an ISR. This design choice enables building more complex kernel services, like taking a mutex lock on a resource, then releasing the CPU to another kernel context (i.e. another thread) because a device is not available.
+Vega has a _1-to-1_ mapping of contexts; one kernel context per thread.  The kernel can reschedule the execution flow from **inside** the kernel context, at any time and place in the code, and not just at the boundary of an ISR. This design choice enables building more complex kernel services, like taking a mutex lock on a resource, then releasing the CPU to another kernel context (i.e. another thread) because a device is not available.
 
 The thread context state
 -------------------------
