@@ -1,7 +1,7 @@
 MULTITHREADING
 ===============
 
-Logically, the CPU is running either thread code, or kernel code. This document describes how exceptions and irqs can interrupt a thread, and how Vega enables multithreading on ARM's M-class architectures.
+Logically, the CPU is running either thread code or kernel code. This document describes how exceptions and IRQs can interrupt a thread, and how Vega enables multithreading on ARM's M-class architectures.
 
 The execution context state is defined by three sets of registers:
 
@@ -12,7 +12,7 @@ The execution context state is defined by three sets of registers:
 Contexts in Vega
 -------
 
-By design, Vega is different from most other RTOS when it comes to context-switching. Most kernels have one single kernel context and many thread context, let's call it a 1-to-Many design. Switching context between threads happens just before returning from an ISR, and there is only one rescheduling point taking place in the kernel.
+By design, Vega is different from most other RTOS when it comes to context-switching. Most kernels have one single kernel context and many thread context [needs citation, FreeRTOS?], let's call it a _1-to-Many_ design. Switching context between threads happens just before returning from an ISR, and there is only one rescheduling point taking place in the kernel.
 
 Vega has a 1-to-1 mapping of contexts; one kernel context per thread.  The kernel can reschedule the execution flow from **inside** the kernel context, at any time and place in the code, and not just at the boundary of an ISR. This design choice enables building more complex kernel services, like taking a mutex lock on a resource, then releasing the CPU to another kernel context (i.e. another thread) because a device is not available.
 
