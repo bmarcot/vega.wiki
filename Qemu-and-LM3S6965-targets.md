@@ -2,4 +2,4 @@ Datasheet: [http://www.ti.com/lit/ds/symlink/lm3s6965.pdf](http://www.ti.com/lit
 
 CMSIS Download: [http://www.ti.com/product/LM3S6965](http://www.ti.com/product/LM3S6965)
 
-Qemu emulates a _LM3S6965EVB_ board.
+Qemu emulates a **LM3S6965EVB** board.
