@@ -1,2 +1,2 @@
-See CMSIS v5 for Cortex-M33 support: https://github.com/ARM-software/CMSIS_5
+Check CMSIS v5 for Cortex-M33 support: https://github.com/ARM-software/CMSIS_5
 
