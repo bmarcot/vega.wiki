@@ -1,0 +1,1 @@
+ELF loader: reduce binary file size with `-z max-page-size=256`, changes the segment alignment to 256 bytes.
