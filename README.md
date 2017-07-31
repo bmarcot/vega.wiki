@@ -1,4 +1,5 @@
-The system call API
+
+# The system call API
 
 The API is designed to preserve the scratch registers holding the
 system calls arguments, and pass these registers unclobbered to the syscall
@@ -13,23 +14,23 @@ with up to 3 arguments. Syscalls with more than 3 arguments will store the
 syscall number on the user stack, right after any remaining syscall arguments.
 
 
-  +-----------+
-  | Syscall NR
-  +-----------+
+    +-----------+
+    | Syscall NR
+    +-----------+
 
 
-  +------------+
-  | Argument 0 |  r0
-  +------------+
-  | Syscall NR |  r1
-  +------------+
+    +------------+
+    | Argument 0 |  r0
+    +------------+
+    | Syscall NR |  r1
+    +------------+
 
-  +------------+
-  | Argument 0 |  r0
-  +------------+
-  | Argument 1 |  r1
-  +------------+
-  | Syscall NR |  r2
-  +------------+
+    +------------+
+    | Argument 0 |  r0
+    +------------+
+    | Argument 1 |  r1
+    +------------+
+    | Syscall NR |  r2
+    +------------+
 
-The multithreading model
+# The multithreading model
