@@ -1,17 +1,17 @@
 
 # The system call API
 
-The API is designed to preserve the scratch registers holding the
-system calls arguments, and pass these registers unclobbered to the syscall
-implementing function. Depending on the syscall function, it saves the storing and loading
-to memory of up to 4 CPU registers.
+The system call API is designed to preserve the scratch registers holding the
+system call arguments, and pass these registers unclobbered to the system call
+implementing function. Depending on the function, it saves the storing and loading
+to memory of up to four 32-bits registers.
 
-Also, the syscall number of parameters is encoded into the SVcall instruction,
+The system call number of parameters is encoded into the SVcall instruction,
 making the retrieval of arguments from the kernel faster.
 
-The syscall number itself is stored in one of the free scratch register for syscalls
-with up to 3 arguments. Syscalls with more than 3 arguments will store the
-syscall number on the user stack, right after any remaining syscall arguments.
+Finally, the system call number itself is stored in one of the free scratch registers for system calls
+with up to three parameters. System calls with more than three parameters store the
+system call number on the user stack, immediately after any remaining system call arguments.
 
 
     +-----------+
@@ -34,3 +34,9 @@ syscall number on the user stack, right after any remaining syscall arguments.
     +------------+
 
 # The multithreading model
+
+The kernel has support for running concurrent threads. Each threads in the system has two stacks. One is the user stack, supplied to the kernel with the `clone` system call on thread creation. The other is the kernel stack, which is the stack used when the thread gets interrupted by a system call or an interrupt. This stack also contains a _thread control block_. Creating new threads is cheap, because there is no extra memory allocation apart from the page allocated for the kernel stack. Allocating pages has constant complexity.
+
+# Signals
+
+Vega supports basic sending and receiving of signals into user applications. User must make sure that the stack used by 
