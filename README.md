@@ -1,5 +1,5 @@
 
-# The system call API
+# The ARM system call API
 
 The system call API is designed to preserve the scratch registers holding the
 system call arguments, and pass these registers unclobbered to the system call
@@ -13,24 +13,83 @@ Finally, the system call number itself is stored in one of the free scratch regi
 with up to three parameters. System calls with more than three parameters store the
 system call number on the user stack, immediately after any remaining system call arguments.
 
+## System call with zero parameters `[svc #0]`
 
-    +-----------+
-    | Syscall NR
-    +-----------+
+    Scratch Registers
+    +------------+
+    | Syscall NR |  r0
+    +------------+
 
+## System call with one parameter `[svc #1]`
 
+    Scratch Registers
     +------------+
     | Argument 0 |  r0
     +------------+
     | Syscall NR |  r1
     +------------+
 
+## System call with two parameters `[svc #2]`
+
+    Scratch Registers
     +------------+
     | Argument 0 |  r0
     +------------+
     | Argument 1 |  r1
     +------------+
     | Syscall NR |  r2
+    +------------+
+
+## System call with three parameters `[svc #3]`
+
+    Scratch Registers
+    +------------+
+    | Argument 0 |  r0
+    +------------+
+    | Argument 1 |  r1
+    +------------+
+    | Argument 2 |  r2
+    +------------+
+    | Syscall NR |  r3
+    +------------+
+
+## System call with four parameters `[svc #4]`
+
+    Scratch Registers          Memory
+    +------------+             +------------+
+    | Argument 0 |  r0         | Syscall NR |
+    +------------+             +------------+  <--  Thread Stack Pointer
+    | Argument 1 |  r1
+    +------------+
+    | Argument 2 |  r2
+    +------------+
+    | Argument 3 |  r3
+    +------------+
+
+## System call with five parameters `[svc #5]`
+
+    Scratch Registers          Memory
+    +------------+             +------------+
+    | Argument 0 |  r0         | Argument 4 |
+    +------------+             +------------+
+    | Argument 1 |  r1         | Syscall NR |
+    +------------+             +------------+  <--  Thread Stack Pointer
+    | Argument 2 |  r2
+    +------------+
+    | Argument 3 |  r3
+    +------------+
+
+## System call with six parameters `[svc #6]`
+
+    Scratch Registers          Memory
+    +------------+             +------------+
+    | Argument 0 |  r0         | Argument 4 |
+    +------------+             +------------+
+    | Argument 1 |  r1         | Argument 5 |
+    +------------+             +------------+
+    | Argument 2 |  r2         | Syscall NR |
+    +------------+             +------------+  <--  Thread Stack Pointer
+    | Argument 3 |  r3
     +------------+
 
 # The multithreading model
