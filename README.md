@@ -118,7 +118,6 @@ Instruction: `svc #6`
 The kernel has support for running concurrent threads. Each threads in the system has two stacks. One is the user stack, supplied to the kernel with the `clone` system call on thread creation. The other is the kernel stack, which is the stack used when the thread gets interrupted by a system call or an interrupt. This stack also contains a _thread control block_. Creating new threads is cheap, because there is no extra memory allocation apart from the page allocated for the kernel stack. Allocating pages has constant complexity.
 
     User Stack                       Kernel Stack
-    --------------                   --------------
     
     +------------+                   +------------+  <--  MSP (stack
     |  Pthread   |                   |            |  grows downward)
