@@ -1,3 +1,26 @@
+# The multithreading model
+
+The kernel has support for running concurrent threads of execution. Vega uses a mix of kernel-level threads and user-level threads (coming in a third-party library like Pthread). Each thread in the system has two stacks. One is the __Process Stack__, allocated before thread's creation and supplied to the kernel as a parameter to the `clone` system call. The other stack is the __Kernel Stack__, which is the stack used when the thread gets interrupted by a system call or an interrupt.
+
+    Process Stack                    Kernel Stack
+    
+    +------------+                   +------------+  <--  MSP (stack
+    | Pthread    |                   |            |  grows downward)
+    | Control    |                   |            |
+    | Block      |                   |            |
+    | (optional) |                   |            |
+    +------------+  <--  PSP (stack  +------------+
+    |            |  grows downward)  | thread_info|
+    |            |                   | struct     |
+    +------------+                   +------------+  <--  PAGE_SIZE aligned
+
+## The Process Stack
+
+User stack is the process stack. The application can be linked with a userspace thread library like Pthread. In such case, some space in that stack may be used by a library _Thread Control Block_.
+
+## The Kernel Stack
+
+On interrupt (or exception), the system will switch from current thread's user stack to current thread's kernel stack. This stack, apart from being used by kernel functions, also contain the kernel's _Thread Control Block_ (the abstract `struct task_struct`, and the machine-level `struct thread_info`). Creating new threads is actually cheap, because there is no extra memory allocation apart from the page allocated for kernel stack purpose. Allocating and freeing pages have a constant complexity, and as such have a low overhead compared to `kmalloc`.
 
 # The ARM system call API
 
@@ -112,29 +135,6 @@ Instruction: `svc #5`
     +------------+
 
 Instruction: `svc #6`
-
-# The multithreading model
-
-The kernel has support for running concurrent threads of execution. Vega uses a mix of kernel-level threads and user-level threads (coming in a third-party library like Pthread). Each thread in the system has two stacks. One is the __Process Stack__, allocated before thread's creation and supplied to the kernel as a parameter to the `clone` system call. The other stack is the __Kernel Stack__, which is the stack used when the thread gets interrupted by a system call or an interrupt.
-
-    Process Stack                    Kernel Stack
-    
-    +------------+                   +------------+  <--  MSP (stack
-    |  Pthread   |  <-- (optional)   |            |  grows downward)
-    |  Control   |                   |            |
-    |  Block     |                   |            |
-    +------------+  <--  PSP (stack  +------------+
-    |            |  grows downward)  | thread_info|
-    |            |                   | struct     |
-    +------------+                   +------------+  <--  PAGE_SIZE aligned
-
-## The Process Stack
-
-User stack is the process stack. The application can be linked with a userspace thread library like Pthread. In such case, some space in that stack may be used by a library _Thread Control Block_.
-
-## The Kernel Stack
-
-On interrupt (or exception), the system will switch from current thread's user stack to current thread's kernel stack. This stack, apart from being used by kernel functions, also contain the kernel's _Thread Control Block_ (the abstract `struct task_struct`, and the machine-level `struct thread_info`). Creating new threads is actually cheap, because there is no extra memory allocation apart from the page allocated for kernel stack purpose. Allocating and freeing pages have a constant complexity, and as such have a low overhead compared to `kmalloc`.
 
 # Signals
 
