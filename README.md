@@ -33,7 +33,7 @@ Calling instruction: `svc #0`
     | Syscall NR |  r1
     +------------+
 
-Instruction: `svc #1`
+Instruction: `svc  #1`
 
 ## System call with two parameters
 
