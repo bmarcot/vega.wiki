@@ -16,6 +16,7 @@ system call number on the user stack, immediately after any remaining system cal
 ## System call with zero parameters `[svc #0]`
 
     Scratch Registers
+    
     +------------+
     | Syscall NR |  r0
     +------------+
@@ -23,6 +24,7 @@ system call number on the user stack, immediately after any remaining system cal
 ## System call with one parameter `[svc #1]`
 
     Scratch Registers
+    
     +------------+
     | Argument 0 |  r0
     +------------+
@@ -32,6 +34,7 @@ system call number on the user stack, immediately after any remaining system cal
 ## System call with two parameters `[svc #2]`
 
     Scratch Registers
+    
     +------------+
     | Argument 0 |  r0
     +------------+
@@ -43,6 +46,7 @@ system call number on the user stack, immediately after any remaining system cal
 ## System call with three parameters `[svc #3]`
 
     Scratch Registers
+    
     +------------+
     | Argument 0 |  r0
     +------------+
@@ -56,6 +60,7 @@ system call number on the user stack, immediately after any remaining system cal
 ## System call with four parameters `[svc #4]`
 
     Scratch Registers          Memory
+    
     +------------+             +------------+
     | Argument 0 |  r0         | Syscall NR |
     +------------+             +------------+  <--  Thread Stack Pointer
@@ -82,6 +87,7 @@ system call number on the user stack, immediately after any remaining system cal
 ## System call with six parameters `[svc #6]`
 
     Scratch Registers          Memory
+    
     +------------+             +------------+
     | Argument 0 |  r0         | Argument 4 |
     +------------+             +------------+
