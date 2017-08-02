@@ -92,11 +92,11 @@ Instruction: `svc #3`
 
 ## System call with four parameters
 
-    Scratch Registers          Memory
+    Scratch Registers          Process Stack
     
     +------------+             +------------+
     | Argument 0 |  r0         | Syscall NR |
-    +------------+             +------------+  <--  Thread Stack Pointer
+    +------------+             +------------+  <--  Stack Pointer
     | Argument 1 |  r1
     +------------+
     | Argument 2 |  r2
@@ -108,13 +108,13 @@ Instruction: `svc #4`
 
 ## System call with five parameters
 
-    Scratch Registers          Memory
+    Scratch Registers          Process Stack
     
     +------------+             +------------+
     | Argument 0 |  r0         | Argument 4 |
     +------------+             +------------+
     | Argument 1 |  r1         | Syscall NR |
-    +------------+             +------------+  <--  Thread Stack Pointer
+    +------------+             +------------+  <--  Stack Pointer
     | Argument 2 |  r2
     +------------+
     | Argument 3 |  r3
@@ -124,7 +124,7 @@ Instruction: `svc #5`
 
 ## System call with six parameters
 
-    Scratch Registers          Memory
+    Scratch Registers          Process Stack
     
     +------------+             +------------+
     | Argument 0 |  r0         | Argument 4 |
@@ -132,7 +132,7 @@ Instruction: `svc #5`
     | Argument 1 |  r1         | Argument 5 |
     +------------+             +------------+
     | Argument 2 |  r2         | Syscall NR |
-    +------------+             +------------+  <--  Thread Stack Pointer
+    +------------+             +------------+  <--  Stack Pointer
     | Argument 3 |  r3
     +------------+
 
