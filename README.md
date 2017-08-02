@@ -24,6 +24,8 @@ On interrupt (or exception), the system will switch from current thread's user s
 
 # The ARM system call API
 
+See [1](http://infocenter.arm.com/help/topic/com.arm.doc.ihi0042f/IHI0042F_aapcs.pdf) about passing arguments to function on the ARM architecture.
+
 The system call API is designed to preserve the scratch registers holding the
 system call arguments, and pass these registers unclobbered to the system call
 implementing function. Depending on the function, it saves the storing and loading
