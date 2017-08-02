@@ -21,7 +21,7 @@ system call number on the user stack, immediately after any remaining system cal
     | Syscall NR |  r0
     +------------+
 
-Supervisor call instruction: `svc #0`
+Calling instruction: `svc #0`
 
 ## System call with one parameter
 
