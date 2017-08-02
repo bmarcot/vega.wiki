@@ -15,7 +15,7 @@ system call number on the user stack, immediately after any remaining system cal
 
 ## System call with zero parameters
 
-`[svc #0]`
+Instruction: `svc #0`
 
     Scratch Registers
     
@@ -23,7 +23,9 @@ system call number on the user stack, immediately after any remaining system cal
     | Syscall NR |  r0
     +------------+
 
-## System call with one parameter `[svc #1]`
+## System call with one parameter
+
+Instruction: `svc #1`
 
     Scratch Registers
     
@@ -33,7 +35,9 @@ system call number on the user stack, immediately after any remaining system cal
     | Syscall NR |  r1
     +------------+
 
-## System call with two parameters `[svc #2]`
+## System call with two parameters
+
+Instruction: `svc #2`
 
     Scratch Registers
     
@@ -45,7 +49,9 @@ system call number on the user stack, immediately after any remaining system cal
     | Syscall NR |  r2
     +------------+
 
-## System call with three parameters `[svc #3]`
+## System call with three parameters
+
+Instruction: `svc #3`
 
     Scratch Registers
     
@@ -59,7 +65,9 @@ system call number on the user stack, immediately after any remaining system cal
     | Syscall NR |  r3
     +------------+
 
-## System call with four parameters `[svc #4]`
+## System call with four parameters
+
+Instruction: `svc #4`
 
     Scratch Registers          Memory
     
@@ -73,7 +81,9 @@ system call number on the user stack, immediately after any remaining system cal
     | Argument 3 |  r3
     +------------+
 
-## System call with five parameters `[svc #5]`
+## System call with five parameters
+
+Instruction: `svc #5`
 
     Scratch Registers          Memory
     
@@ -87,7 +97,9 @@ system call number on the user stack, immediately after any remaining system cal
     | Argument 3 |  r3
     +------------+
 
-## System call with six parameters `[svc #6]`
+## System call with six parameters
+
+Instruction: `svc #6`
 
     Scratch Registers          Memory
     
