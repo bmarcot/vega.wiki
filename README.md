@@ -13,7 +13,9 @@ Finally, the system call number itself is stored in one of the free scratch regi
 with up to three parameters. System calls with more than three parameters store the
 system call number on the user stack, immediately after any remaining system call arguments.
 
-## System call with zero parameters `[svc #0]`
+## System call with zero parameters
+
+`[svc #0]`
 
     Scratch Registers
     
