@@ -74,6 +74,7 @@ system call number on the user stack, immediately after any remaining system cal
 ## System call with five parameters `[svc #5]`
 
     Scratch Registers          Memory
+    
     +------------+             +------------+
     | Argument 0 |  r0         | Argument 4 |
     +------------+             +------------+
