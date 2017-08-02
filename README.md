@@ -15,17 +15,15 @@ system call number on the user stack, immediately after any remaining system cal
 
 ## System call with zero parameters
 
-Instruction: `svc #0`
-
     Scratch Registers
     
     +------------+
     | Syscall NR |  r0
     +------------+
 
-## System call with one parameter
+Instruction: `svc #0`
 
-Instruction: `svc #1`
+## System call with one parameter
 
     Scratch Registers
     
@@ -35,9 +33,9 @@ Instruction: `svc #1`
     | Syscall NR |  r1
     +------------+
 
-## System call with two parameters
+Instruction: `svc #1`
 
-Instruction: `svc #2`
+## System call with two parameters
 
     Scratch Registers
     
@@ -49,9 +47,9 @@ Instruction: `svc #2`
     | Syscall NR |  r2
     +------------+
 
-## System call with three parameters
+Instruction: `svc #2`
 
-Instruction: `svc #3`
+## System call with three parameters
 
     Scratch Registers
     
@@ -65,9 +63,9 @@ Instruction: `svc #3`
     | Syscall NR |  r3
     +------------+
 
-## System call with four parameters
+Instruction: `svc #3`
 
-Instruction: `svc #4`
+## System call with four parameters
 
     Scratch Registers          Memory
     
@@ -81,9 +79,9 @@ Instruction: `svc #4`
     | Argument 3 |  r3
     +------------+
 
-## System call with five parameters
+Instruction: `svc #4`
 
-Instruction: `svc #5`
+## System call with five parameters
 
     Scratch Registers          Memory
     
@@ -97,9 +95,9 @@ Instruction: `svc #5`
     | Argument 3 |  r3
     +------------+
 
-## System call with six parameters
+Instruction: `svc #5`
 
-Instruction: `svc #6`
+## System call with six parameters
 
     Scratch Registers          Memory
     
@@ -112,6 +110,8 @@ Instruction: `svc #6`
     +------------+             +------------+  <--  Thread Stack Pointer
     | Argument 3 |  r3
     +------------+
+
+Instruction: `svc #6`
 
 # The multithreading model
 
