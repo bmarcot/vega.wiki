@@ -141,3 +141,7 @@ Instruction: `svc #6`
 Vega supports basic sending and receiving of signals into user applications. User must make sure that the stack used by 
 
 # The Virtual File System
+
+# Physical Memory Allocation
+
+Even though ARMv7-M has no support for an actual MMU, we introduced "virtual" pages in order to speed up physical memory allocations. The RAM is split in pages of variable sizes: 256 bytes, 512 bytes, 1 kB, 2kB. We use bitmaps with hardware _find first set bit_ instructions, such that allocating a page is done in constant time. The variable page sizes are handled in a _buddy-allocator_ way, splitting pages on allocation and merging them back on freeing.
