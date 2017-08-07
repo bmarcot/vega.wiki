@@ -15,3 +15,7 @@ See patch http://lists.infradead.org/pipermail/linux-arm-kernel/2015-May/341848.
 
 https://wiki.linaro.org/WorkingGroups/KernelArchived/Thumb2Guide
 http://elixir.free-electrons.com/linux/latest/source/arch/arm/mm/proc-v7m.S
+
+### Linux buddy allocator
+
+The one we implemented for allocating physical memory. https://events.linuxfoundation.org/images/stories/pdf/lceu2012_nazarwicz.pdf
