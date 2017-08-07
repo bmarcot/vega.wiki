@@ -10,3 +10,8 @@ https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Document
 ### ARM assembly macros with conditional code (badr, mov32...)
 
 See patch http://lists.infradead.org/pipermail/linux-arm-kernel/2015-May/341848.html
+
+### Thumb2 kernel + v7m head
+
+https://wiki.linaro.org/WorkingGroups/KernelArchived/Thumb2Guide
+http://elixir.free-electrons.com/linux/latest/source/arch/arm/mm/proc-v7m.S
