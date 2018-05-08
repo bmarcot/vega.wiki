@@ -21,3 +21,13 @@ Many POSIX systemcalls are already supported; and
 Majix as a complete Operating-System
 
 Majix comes with a simple but powerful libpthread implementation. Creating new threads on microcontrollers has never been so cheap and powerful!
+
+Trying Majix
+
+The kernel development has a Continuous Integration flow with Travis-CI and a Cortex-M3 platform emulated in Qemu. This enable doing unit testing without the need of specific hardware. Likewise, it is very convenient to try Majix.
+
+There are a few external dependencies to install in order to build the kernel. Alternatively, one could use the provided Docker container with all dependencies already installed.
+
+git clone bema/majix
+make
+make run
