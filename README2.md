@@ -1,3 +1,6 @@
+https://elixir.bootlin.com/barebox/latest/source/README
+https://elixir.bootlin.com/linux/latest/source/Documentation/admin-guide/README.rst
+
 Vega
 ----
 
