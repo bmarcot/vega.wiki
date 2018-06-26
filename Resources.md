@@ -19,3 +19,7 @@ http://elixir.free-electrons.com/linux/latest/source/arch/arm/mm/proc-v7m.S
 ### Linux buddy allocator
 
 The one we implemented for allocating physical memory. https://events.linuxfoundation.org/images/stories/pdf/lceu2012_nazarwicz.pdf
+
+### Qemu Documentation/Platforms/ARM
+
+https://wiki.qemu.org/Documentation/Platforms/ARM
