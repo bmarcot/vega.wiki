@@ -1,4 +1,4 @@
-# The `printk` function and the `pr_xxx`-family macros
+# The `printk` function and the `pr_xxx` macros
 
 The kernel manages log messages into a circular-buffer. The kernel can push messages to the buffer and pop messages from the buffer, like in a FIFO. Reading a message from the buffer removes that message from the storage. The oldest messages in the buffer would be removed in case new messages are written but no storage is available at that time. The messages written to the buffer can be printed synchronously to the console.
 
