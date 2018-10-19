@@ -30,3 +30,5 @@ int foo(void)
         return 0;
 }
 ```
+
+# Reading log messages from the userspace
